@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:8080/golden-master-demo/api
+
+### Create invoice for O-100
+POST {{baseUrl}}/invoices
+Content-Type: application/json
+Accept: application/json
+
+{
+  "orderId": "O-100",
+  "taxRate": 0.20
+}
+
+### Create invoice for O-200
+POST {{baseUrl}}/invoices
+Content-Type: application/json
+Accept: application/json
+
+{
+  "orderId": "O-200",
+  "taxRate": 0.10
+}
+
+### Unknown order example
+POST {{baseUrl}}/invoices
+Content-Type: application/json
+Accept: application/json
+
+{
+  "orderId": "UNKNOWN",
+  "taxRate": 0.20
+}

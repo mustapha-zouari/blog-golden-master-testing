@@ -1,0 +1,8 @@
+target/
+__pycache__/
+.idea/
+.vscode/
+*.iml
+traces/golden/*.json
+traces/candidate/*.json
+golden-master-report.md

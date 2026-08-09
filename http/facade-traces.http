@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:8080/golden-master-demo/api
+@traceFile = replace-with-trace-file-name.json
+
+### Clean captured facade traces before replaying scenarios
+# Response contains the trace directory, number of deleted files, and each deleted file name and size.
+DELETE {{baseUrl}}/facade-traces
+Accept: application/json
+
+### Download all captured facade traces as ZIP
+# In IntelliJ IDEA, use "Download Response Body" or save the response as facade-call-traces.zip.
+GET {{baseUrl}}/facade-traces
+Accept: application/zip
+
+### Get one trace by file name
+GET {{baseUrl}}/facade-traces/{{traceFile}}
+Accept: application/json

@@ -1,12 +1,14 @@
 package com.example.invoicing;
 
 import com.example.ordermanagement.order.OrderService;
+import com.example.facadeinterceptor.CaptureFacadeCall;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 @ApplicationScoped
+@CaptureFacadeCall
 public class InvoiceFacade {
 
     @Inject

@@ -10,6 +10,7 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>facade-interceptor</module>
         <module>monolith</module>
     </modules>
 
@@ -17,6 +18,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jakartaee.version>10.0.0</jakartaee.version>
+        <jackson.version>2.17.2</jackson.version>
         <junit.version>5.10.3</junit.version>
         <assertj.version>3.26.3</assertj.version>
     </properties>
@@ -24,10 +26,20 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>com.example</groupId>
+                <artifactId>facade-interceptor</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>jakarta.platform</groupId>
                 <artifactId>jakarta.jakartaee-api</artifactId>
                 <version>${jakartaee.version}</version>
                 <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.junit.jupiter</groupId>

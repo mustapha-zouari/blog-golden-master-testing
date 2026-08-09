@@ -40,11 +40,11 @@
         <section class="hero">
             <h1>Golden Master Comparison Report</h1>
             <p>Compares captured golden traces against candidate traces to detect migration regressions.</p>
-            <div class="status passed">PASSED</div>
+            <div class="status failed">FAILED</div>
         </section>
 
         <section class="grid" aria-label="summary">
-            <div class="card"><div class="label">Critical Differences</div><div class="value">0</div></div>
+            <div class="card"><div class="label">Critical Differences</div><div class="value">4</div></div>
             <div class="card"><div class="label">Warnings</div><div class="value">0</div></div>
             <div class="card"><div class="label">Ignored Fields</div><div class="value">5</div></div>
         </section>
@@ -62,7 +62,31 @@
             </thead>
             <tbody>
         <tr>
-            <td colspan="4" class="empty">No critical differences detected.</td>
+            <td><span class="badge critical">CRITICAL</span></td>
+            <td><code>trace[0].exceptionType</code></td>
+            <td>type changed from NoneType to str</td>
+            <td><code>{&quot;className&quot;: &quot;com.example.invoicing.InvoiceFacade$Proxy$_$$_WeldSubclass&quot;, &quot;methodName&quot;: &quot;createInvoice&quot;, &quot;parameters&quot;: [{&quot;orderId&quot;: &quot;O-100&quot;, &quot;taxRate&quot;: 0.2}]}</code></td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge critical">CRITICAL</span></td>
+            <td><code>trace[0].result</code></td>
+            <td>type changed from dict to NoneType</td>
+            <td><code>{&quot;className&quot;: &quot;com.example.invoicing.InvoiceFacade$Proxy$_$$_WeldSubclass&quot;, &quot;methodName&quot;: &quot;createInvoice&quot;, &quot;parameters&quot;: [{&quot;orderId&quot;: &quot;O-100&quot;, &quot;taxRate&quot;: 0.2}]}</code></td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge critical">CRITICAL</span></td>
+            <td><code>trace[0].exceptionType</code></td>
+            <td>type changed from NoneType to str</td>
+            <td><code>{&quot;className&quot;: &quot;com.example.invoicing.InvoiceFacade$Proxy$_$$_WeldSubclass&quot;, &quot;methodName&quot;: &quot;createInvoice&quot;, &quot;parameters&quot;: [{&quot;orderId&quot;: &quot;O-200&quot;, &quot;taxRate&quot;: 0.1}]}</code></td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge critical">CRITICAL</span></td>
+            <td><code>trace[0].result</code></td>
+            <td>type changed from dict to NoneType</td>
+            <td><code>{&quot;className&quot;: &quot;com.example.invoicing.InvoiceFacade$Proxy$_$$_WeldSubclass&quot;, &quot;methodName&quot;: &quot;createInvoice&quot;, &quot;parameters&quot;: [{&quot;orderId&quot;: &quot;O-200&quot;, &quot;taxRate&quot;: 0.1}]}</code></td>
         </tr>
         </tbody>
         </table>

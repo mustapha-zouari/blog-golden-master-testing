@@ -2,7 +2,7 @@
 
 Golden master traces were captured from commit `556478b` after adding `facade-interceptor` to the monolith.
 
-Candidate traces were captured from the REST refactor branch after splitting `invoicing` and `order-management`.
+Candidate traces were captured from the intentionally broken REST refactor branch after splitting `invoicing` and `order-management`.
 
 ## Scenarios
 
@@ -15,7 +15,9 @@ Candidate traces were captured from the REST refactor branch after splitting `in
 
 | Report | Status |
 | --- | --- |
-| `facade-trace-comparison.html` | Passed, no critical differences detected |
+| `facade-trace-comparison.html` | Failed, critical differences detected |
+
+The `refactored-failed` branch serializes the order total as `amount` instead of `total`. The invoicing service receives a malformed `OrderDto`, so invoice creation fails and the facade traces no longer match the golden master.
 
 ## Artifacts
 

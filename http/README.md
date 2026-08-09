@@ -14,20 +14,21 @@ The `.http` files in this directory can be executed from IntelliJ IDEA or VS Cod
 
 ## ▶️ Recommended Flow
 
-1. Start the application with `./startup.sh -d legacy`.
+1. Start the application with `./startup.sh -d legacy` or `./startup.sh -d refactored`.
 2. Run `DELETE /facade-traces` from `facade-traces.http`.
 3. Run scenario requests from `application.http`.
 4. Run `GET /facade-traces` from `facade-traces.http` and save the ZIP response.
 
-## 🔗 Legacy URLs
+## 🔗 Refactored URLs
 
 `application.http` targets:
 
-- `http://localhost:8080/golden-master-demo/api`
+- `http://localhost:8080/invoicing/api`
+- `http://localhost:8080/order-management/api`
 
 `facade-traces.http` targets:
 
-- `http://localhost:8080/golden-master-demo/api`
+- `http://localhost:8080/invoicing/api`
 
 ## 🧹 Trace Delete Response
 

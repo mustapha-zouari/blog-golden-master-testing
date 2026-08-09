@@ -20,21 +20,21 @@ public class FacadeCallInterceptor {
     private final Path traceDirectory = Path.of(System.getProperty("java.io.tmpdir"), "facade-call-traces").normalize();
 
     @AroundInvoke
-    public Object capture(InvocationContext context) throws Exception {
-        Instant startedAt = Instant.now();
+    public Object capture(final InvocationContext context) throws Exception {
+        final var startedAt = Instant.now();
         Object result = null;
         Throwable failure = null;
 
         try {
             result = context.proceed();
             return result;
-        } catch (Throwable throwable) {
+        } catch (final Throwable throwable) {
             failure = throwable;
             throw throwable;
         } finally {
             Files.createDirectories(traceDirectory);
 
-            FacadeCallTrace trace = new FacadeCallTrace(
+            final var trace = new FacadeCallTrace(
                     context.getTarget().getClass().getName(),
                     context.getMethod().getName(),
                     context.getParameters(),
@@ -42,7 +42,7 @@ public class FacadeCallInterceptor {
                     failure == null ? null : failure.getClass().getName(),
                     DateTimeFormatter.ISO_INSTANT.format(startedAt));
 
-            Path traceFile = traceDirectory.resolve(UUID.randomUUID() + ".json");
+            final var traceFile = traceDirectory.resolve(UUID.randomUUID() + ".json");
             mapper.writerWithDefaultPrettyPrinter().writeValue(traceFile.toFile(), trace);
         }
     }

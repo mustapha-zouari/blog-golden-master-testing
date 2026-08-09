@@ -68,12 +68,14 @@ if [[ "$DETACHED" == true ]]; then
         "$IMAGE_NAME" >/dev/null
 
     echo "Started ${APP_NAME} on branch '${BRANCH}' in detached mode."
-    echo "Base URL: http://localhost:${PORT}/golden-master-demo/api"
+    echo "Invoicing base URL: http://localhost:${PORT}/invoicing/api"
+    echo "Order management base URL: http://localhost:${PORT}/order-management/api"
     echo "Logs: docker logs -f ${CONTAINER_NAME}"
     echo "Stop: ./stop.sh"
 else
     echo "Starting ${APP_NAME} on branch '${BRANCH}' in foreground mode."
-    echo "Base URL: http://localhost:${PORT}/golden-master-demo/api"
+    echo "Invoicing base URL: http://localhost:${PORT}/invoicing/api"
+    echo "Order management base URL: http://localhost:${PORT}/order-management/api"
     echo "Press Ctrl+C to stop, or run ./stop.sh from another terminal."
 
     docker run --rm \

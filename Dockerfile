@@ -1,8 +1,10 @@
 FROM maven:3.9.8-eclipse-temurin-21 AS build
 WORKDIR /workspace
 COPY pom.xml .
+COPY order-contracts ./order-contracts
 COPY facade-interceptor ./facade-interceptor
-COPY monolith ./monolith
+COPY invoicing ./invoicing
+COPY order-management ./order-management
 RUN mvn -q -DskipTests package
 
 FROM eclipse-temurin:21-jre
@@ -18,6 +20,7 @@ RUN apt-get update \
     && rm /tmp/wildfly.tar.gz \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=build /workspace/monolith/target/golden-master-demo.war ${WILDFLY_HOME}/standalone/deployments/golden-master-demo.war
+COPY --from=build /workspace/invoicing/target/invoicing.war ${WILDFLY_HOME}/standalone/deployments/invoicing.war
+COPY --from=build /workspace/order-management/target/order-management.war ${WILDFLY_HOME}/standalone/deployments/order-management.war
 EXPOSE 8080
 CMD ["/opt/wildfly/bin/standalone.sh", "-b", "0.0.0.0"]

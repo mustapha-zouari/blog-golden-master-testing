@@ -60,7 +60,7 @@ flowchart TB
         direction TB
         LegacyWar["golden-master-demo.war<br/><br/>InvoiceResource<br/>POST /invoices<br/>↓<br/>InvoiceFacade<br/>↓ CDI<br/>OrderService"]
         LegacyTrace["Golden master traces"]
-        LegacyWar -. "facade-interceptor captures calls" .-> LegacyTrace
+        LegacyWar -. "capture facade input/output" .-> LegacyTrace
     end
 
     subgraph After["After: refactored branch"]
@@ -71,7 +71,7 @@ flowchart TB
         RefactoredTrace["Candidate traces"]
 
         InvoicingWar --> RestCall --> OrderWar
-        InvoicingWar -. "same facade boundary" .-> RefactoredTrace
+        InvoicingWar -. "capture same facade boundary" .-> RefactoredTrace
     end
 
     Request --> Before

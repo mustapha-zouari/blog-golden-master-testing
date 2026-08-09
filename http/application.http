@@ -1,7 +1,8 @@
-@baseUrl = http://localhost:8080/golden-master-demo/api
+@invoicingBaseUrl = http://localhost:8080/invoicing/api
+@orderManagementBaseUrl = http://localhost:8080/order-management/api
 
-### Create invoice for O-100
-POST {{baseUrl}}/invoices
+### Invoicing facade: create invoice for O-100
+POST {{invoicingBaseUrl}}/invoices
 Content-Type: application/json
 Accept: application/json
 
@@ -10,8 +11,8 @@ Accept: application/json
   "taxRate": 0.20
 }
 
-### Create invoice for O-200
-POST {{baseUrl}}/invoices
+### Invoicing facade: create invoice for O-200
+POST {{invoicingBaseUrl}}/invoices
 Content-Type: application/json
 Accept: application/json
 
@@ -20,8 +21,8 @@ Accept: application/json
   "taxRate": 0.10
 }
 
-### Unknown order example
-POST {{baseUrl}}/invoices
+### Invoicing facade: unknown order example
+POST {{invoicingBaseUrl}}/invoices
 Content-Type: application/json
 Accept: application/json
 
@@ -29,3 +30,7 @@ Accept: application/json
   "orderId": "UNKNOWN",
   "taxRate": 0.20
 }
+
+### Order management direct API: find order O-100
+GET {{orderManagementBaseUrl}}/orders/O-100
+Accept: application/json

@@ -13,7 +13,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -26,7 +25,7 @@ public class FacadeTraceResource {
     @GET
     @Produces("application/zip")
     public Response download() throws IOException {
-        byte[] archive = createZip(listTraceFiles());
+        final var archive = createZip(listTraceFiles());
 
         return Response.ok(archive, "application/zip")
                 .header("Content-Disposition", "attachment; filename=facade-call-traces.zip")
@@ -35,8 +34,8 @@ public class FacadeTraceResource {
 
     @GET
     @Path("/{fileName}")
-    public String get(@PathParam("fileName") String fileName) throws IOException {
-        java.nio.file.Path traceFile = traceDirectory.resolve(fileName).normalize();
+    public String get(@PathParam("fileName") final String fileName) throws IOException {
+        final var traceFile = traceDirectory.resolve(fileName).normalize();
         if (!traceFile.startsWith(traceDirectory) || !Files.isRegularFile(traceFile)) {
             throw new NotFoundException();
         }
@@ -46,11 +45,11 @@ public class FacadeTraceResource {
 
     @DELETE
     public DeleteTracesResponse deleteAll() throws IOException {
-        List<TraceFileInfo> deletedFiles = listTraceFiles().stream()
+        final var deletedFiles = listTraceFiles().stream()
                 .map(this::toTraceFileInfo)
-                .collect(Collectors.toList());
+                .toList();
 
-        for (TraceFileInfo deletedFile : deletedFiles) {
+        for (final var deletedFile : deletedFiles) {
             Files.deleteIfExists(traceDirectory.resolve(deletedFile.name()).normalize());
         }
 
@@ -62,21 +61,21 @@ public class FacadeTraceResource {
             return List.of();
         }
 
-        try (var stream = Files.list(traceDirectory)) {
-            return stream
+        try (var traceFiles = Files.list(traceDirectory)) {
+            return traceFiles
                     .filter(Files::isRegularFile)
-                    .filter(path -> path.getFileName().toString().endsWith(".json"))
-                    .sorted(Comparator.comparing(path -> path.getFileName().toString()))
-                    .collect(Collectors.toList());
+                    .filter(traceFile -> traceFile.getFileName().toString().endsWith(".json"))
+                    .sorted(Comparator.comparing(traceFile -> traceFile.getFileName().toString()))
+                    .toList();
         }
     }
 
-    private byte[] createZip(List<java.nio.file.Path> traceFiles) throws IOException {
-        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+    private byte[] createZip(final List<java.nio.file.Path> traceFiles) throws IOException {
+        final var buffer = new ByteArrayOutputStream();
 
-        try (ZipOutputStream zip = new ZipOutputStream(buffer)) {
-            for (java.nio.file.Path traceFile : traceFiles) {
-                ZipEntry entry = new ZipEntry(traceFile.getFileName().toString());
+        try (var zip = new ZipOutputStream(buffer)) {
+            for (final var traceFile : traceFiles) {
+                final var entry = new ZipEntry(traceFile.getFileName().toString());
                 zip.putNextEntry(entry);
                 Files.copy(traceFile, zip);
                 zip.closeEntry();
@@ -86,10 +85,10 @@ public class FacadeTraceResource {
         return buffer.toByteArray();
     }
 
-    private TraceFileInfo toTraceFileInfo(java.nio.file.Path path) {
+    private TraceFileInfo toTraceFileInfo(final java.nio.file.Path path) {
         try {
             return new TraceFileInfo(path.getFileName().toString(), Files.size(path));
-        } catch (IOException exception) {
+        } catch (final IOException exception) {
             throw new IllegalStateException("Cannot inspect trace file " + path.getFileName(), exception);
         }
     }

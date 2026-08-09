@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:8080/golden-master-demo/api
+@baseUrl = http://localhost:8080/invoicing/api
 @traceFile = replace-with-trace-file-name.json
 
 ### Clean captured facade traces before replaying scenarios

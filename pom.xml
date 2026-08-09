@@ -10,8 +10,10 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>order-contracts</module>
         <module>facade-interceptor</module>
-        <module>monolith</module>
+        <module>order-management</module>
+        <module>invoicing</module>
     </modules>
 
     <properties>
@@ -25,6 +27,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>com.example</groupId>
+                <artifactId>order-contracts</artifactId>
+                <version>${project.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.example</groupId>
                 <artifactId>facade-interceptor</artifactId>

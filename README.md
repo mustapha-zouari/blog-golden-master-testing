@@ -4,6 +4,8 @@
 
 This project demonstrates how to split a legacy invoicing monolith while preserving observable behavior. The migration replaces a direct dependency on the order-management business model with a REST dependency on an `OrderDto` contract. The facade interceptor captures `InvoiceFacade` inputs and outputs as JSON traces, and the comparison script generates an HTML regression report.
 
+This `refactored-failed` branch intentionally serializes the order total with the wrong JSON field name (`amount` instead of `total`) to demonstrate a failing golden master comparison.
+
 > [!TIP]
 > Start with `./startup.sh -d refactored`, then open [`http/README.md`](http/README.md) to replay requests from your IDE.
 
@@ -141,6 +143,7 @@ mvn clean verify
 | `order-management/src/main/java/com/example/ordermanagement/order/OrderApiResource.java` | Order management REST API |
 | `facade-interceptor/src/main/java/com/example/facadeinterceptor/FacadeCallInterceptor.java` | Captures facade calls |
 | `facade-interceptor/src/main/java/com/example/facadeinterceptor/FacadeTraceResource.java` | Downloads and deletes traces |
+| `order-management/src/main/java/com/example/ordermanagement/order/OrderApiResource.java` | Intentionally broken JSON response on this branch |
 | `scripts/compare_traces.py` | Compares golden and candidate traces |
 
 ## ⚠️ Notes
